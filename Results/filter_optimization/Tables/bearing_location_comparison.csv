@@ -1,0 +1,5 @@
+WinnerOf,UsedOn,Family,Tier,f1_Hz,f2_Hz,Score,OwnWinnerScore,Regret,Accuracy,LineContrast_dB,Note
+"12k_DE","12k_DE","FIR Equiripple","Low",2650,4150,0.731568,0.731568,0,0.545455,12.997,"measured in stage 4"
+"12k_DE","12k_FE","FIR Equiripple","Low",2650,4150,0.473901,0.768824,0.294923,0.833333,7.03609,"measured in stage 4"
+"12k_FE","12k_DE","FIR Kaiser","Low",1650,3650,0.687827,0.731568,0.0437402,0.568182,12.324,"measured in stage 4"
+"12k_FE","12k_FE","FIR Kaiser","Low",1650,3650,0.768824,0.768824,0,0.861111,13.363,"measured in stage 4"

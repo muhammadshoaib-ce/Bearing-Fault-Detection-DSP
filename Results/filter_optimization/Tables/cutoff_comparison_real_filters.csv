@@ -1,0 +1,28 @@
+Context,f1_Hz,f2_Hz,WhyCandidate,ScreeningScore,BestRealFilterScore,BestFamily,BestTier,Order,Accuracy,LineContrast_dB,Separation
+"12k_DE",2650,4150,"screening top 1, universal 1",0.824498,0.731568,"FIR Equiripple","Low",28,0.545455,12.997,3.09571
+"12k_DE",1400,4400,"screening top 2",0.807796,0.718247,"FIR Kaiser","Low",32,0.568182,12.3958,3.18071
+"12k_DE",3650,4650,"screening top 3, best for IR",0.77206,0.635533,"FIR Hamming","Low",52,0.681818,11.3603,3.2439
+"12k_DE",3150,4150,"best for OR",0.765672,0.647887,"FIR Equiripple","Low",26,0.545455,11.9867,3.21513
+"12k_DE",3900,4900,"best for B",0.669375,0.568323,"FIR Kaiser","Low",38,0.636364,10.2084,3.30625
+"12k_DE",1650,3650,"universal 2",0.68441,0.687827,"FIR Kaiser","Low",32,0.568182,12.324,2.63288
+"12k_DE",2500,4000,"main code rule",,0.716587,"FIR Kaiser","Low",32,0.545455,12.7998,2.94871
+"12k_FE",2250,3750,"screening top 1, best for B",0.892168,0.745885,"IIR Butterworth","Low",12,0.861111,13.1955,3.2128
+"12k_FE",3150,4150,"screening top 2",0.709545,0.480955,"IIR Butterworth","Low",12,0.805556,7.83566,3.4918
+"12k_FE",650,3650,"screening top 3",0.691822,0.464767,"FIR Hamming","Low",52,0.833333,8.54786,3.18612
+"12k_FE",1650,3650,"best for OR, best for IR, universal 2",0.861447,0.768824,"FIR Kaiser","Low",32,0.861111,13.363,3.15443
+"12k_FE",2650,4150,"universal 1",0.736907,0.525691,"IIR Elliptic","Low",6,0.833333,8.67342,3.50109
+"12k_FE",2500,4000,"main code rule",,0.699781,"IIR Elliptic","High",16,0.833333,13.6891,3.22598
+"48k_DE",2650,10650,"screening top 1",0.822051,0.78021,"FIR Equiripple","Low",98,0.685714,14.2007,3.1884
+"48k_DE",2650,4150,"screening top 2, universal 1",0.819151,0.780736,"FIR Equiripple","Low",110,0.685714,14.301,3.07718
+"48k_DE",2650,6650,"screening top 3",0.809274,0.773803,"FIR Equiripple","Low",100,0.685714,13.9364,3.10324
+"48k_DE",6250,7750,"best for OR",0.762777,0.730217,"FIR Kaiser","Low",122,0.685714,12.0377,3.25644
+"48k_DE",3650,15650,"best for IR",0.800239,0.747277,"FIR Equiripple","Low",96,0.628571,13.3783,3.62525
+"48k_DE",6650,18650,"best for B",0.795873,0.727692,"FIR Equiripple","Low",96,0.742857,11.8097,3.64869
+"48k_DE",1650,3650,"universal 2",0.732113,0.754271,"FIR Kaiser","Low",130,0.714286,13.4337,2.59092
+"48k_DE",2500,4000,"main code rule",,0.776706,"FIR Kaiser","Low",120,0.714286,14.008,2.88528
+"48k_DE_at12k",2650,4150,"screening top 1, best for IR, universal 1",0.836911,0.768366,"FIR Equiripple","Low",28,0.685714,14.3192,3.04793
+"48k_DE_at12k",1400,4400,"screening top 2, best for OR",0.814478,0.746078,"FIR Kaiser","Low",32,0.714286,13.6946,3.13505
+"48k_DE_at12k",3650,4650,"screening top 3",0.754926,0.628508,"FIR Equiripple","Low",26,0.657143,12.4359,3.39326
+"48k_DE_at12k",2400,3400,"best for B",0.654583,0.668728,"FIR Equiripple","Low",26,0.714286,13.294,2.46032
+"48k_DE_at12k",1650,3650,"universal 2",0.679801,0.694899,"FIR Kaiser","Low",32,0.714286,13.4177,2.55333
+"48k_DE_at12k",2500,4000,"main code rule",,0.747489,"FIR Kaiser","Low",32,0.714286,14.0183,2.89626

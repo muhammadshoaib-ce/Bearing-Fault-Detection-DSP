@@ -1,0 +1,10 @@
+WinnerOf,UsedOn,Family,Tier,f1_Hz,f2_Hz,Score,OwnWinnerScore,Regret,Accuracy,LineContrast_dB,Note
+"12k_DE","12k_DE","FIR Equiripple","Low",2650,4150,0.731568,0.731568,0,0.545455,12.997,"measured in stage 4"
+"12k_DE","48k_DE","FIR Equiripple","Low",2650,4150,0.780736,0.780736,0,0.685714,14.301,"measured in stage 4"
+"12k_DE","48k_DE_at12k","FIR Equiripple","Low",2650,4150,0.768366,0.768366,0,0.685714,14.3192,"measured in stage 4"
+"48k_DE","12k_DE","FIR Equiripple","Low",2650,4150,0.731568,0.731568,0,0.545455,12.997,"measured in stage 4"
+"48k_DE","48k_DE","FIR Equiripple","Low",2650,4150,0.780736,0.780736,0,0.685714,14.301,"measured in stage 4"
+"48k_DE","48k_DE_at12k","FIR Equiripple","Low",2650,4150,0.768366,0.768366,0,0.685714,14.3192,"measured in stage 4"
+"48k_DE_at12k","12k_DE","FIR Equiripple","Low",2650,4150,0.731568,0.731568,0,0.545455,12.997,"measured in stage 4"
+"48k_DE_at12k","48k_DE","FIR Equiripple","Low",2650,4150,0.780736,0.780736,0,0.685714,14.301,"measured in stage 4"
+"48k_DE_at12k","48k_DE_at12k","FIR Equiripple","Low",2650,4150,0.768366,0.768366,0,0.685714,14.3192,"measured in stage 4"

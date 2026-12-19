@@ -1,0 +1,141 @@
+======================================================================
+FILTER OPTIMIZATION: FINAL DECISION REPORT
+======================================================================
+Generated 13-Dec-2026 22:09. Quick mode: no. Validation: leave one motor load out.
+OBSERVATION = measured on these recordings. GENERAL = textbook background.
+Scores run 0 to 1 and are scaled WITHIN each context, so compare scores
+inside one context. Accuracy and line contrast (dB) can be compared across.
+
+  12 kHz Drive End                              4 healthy, 12 OR, 16 IR, 16 B recordings
+  12 kHz Fan End                                4 healthy, 12 OR, 12 IR, 12 B recordings
+  48 kHz Drive End                              4 healthy, 12 OR, 11 IR, 12 B recordings
+  48 kHz Drive End resampled to 12 kHz          4 healthy, 12 OR, 11 IR, 12 B recordings
+
+1. WHICH FILTER TYPE PERFORMED BEST OVERALL?
+   Best score reached by each family (best band and tier), per context:
+   Family                   12k_DE        12k_FE        48k_DE  48k_DE_at12k  Mean(main)
+   FIR Kaiser                0.728         0.769         0.778         0.762       0.758
+   FIR Equiripple            0.732         0.760         0.781         0.768       0.758
+   FIR Hamming               0.720         0.764         0.772         0.755       0.752
+   FIR Blackman              0.714         0.758         0.768         0.748       0.747
+   IIR Butterworth           0.702         0.746         0.750         0.744       0.733
+   IIR Elliptic              0.705         0.708         0.733         0.728       0.715
+   IIR Chebyshev1            0.692         0.710         0.723         0.716       0.708
+   OBSERVATION: FIR Kaiser had the highest mean, but FIR Equiripple, FIR Hamming, FIR Blackman, IIR Butterworth are within 0.03 of it, so these families are practically equal here. Choose among them on cost and phase (see filter_ranking.csv).
+   12 kHz Drive End                             winner: FIR Equiripple, Low tier, 2650-4150 Hz, order 28
+   12 kHz Fan End                               winner: FIR Kaiser, Low tier, 1650-3650 Hz, order 32
+   48 kHz Drive End                             winner: FIR Equiripple, Low tier, 2650-4150 Hz, order 110
+   48 kHz Drive End resampled to 12 kHz         winner: FIR Equiripple, Low tier, 2650-4150 Hz, order 28
+   GENERAL: FIR filters have exactly linear phase and cannot go unstable. IIR filters reach the same magnitude spec with far fewer multiplies but bend the phase; forward-backward filtering (as used here and in the main code) removes that phase effect offline, but not in a real time, one pass system.
+
+2. WHICH CUTOFF FREQUENCY RANGE PRODUCED THE BEST RESULTS?
+   12 kHz Drive End                             best band 2650-4150 Hz (score 0.732); best filter on the main code rule band 2500-4000 Hz scored 0.717
+   12 kHz Fan End                               best band 1650-3650 Hz (score 0.769); best filter on the main code rule band 2500-4000 Hz scored 0.700
+   48 kHz Drive End                             best band 2650-4150 Hz (score 0.781); best filter on the main code rule band 2500-4000 Hz scored 0.777
+   48 kHz Drive End resampled to 12 kHz         best band 2650-4150 Hz (score 0.768); best filter on the main code rule band 2500-4000 Hz scored 0.747
+   Best single band usable at every rate (strategy A, all data): 1650-3650 Hz
+   OBSERVATION basis: swept bands started at or above 650 Hz and were at least 1000 Hz wide, so the band holds the resonance and not the fault rates (the main code rule band is tested as given). The fault rates (about 88 to 162 Hz) were read from the envelope spectrum of the filtered signal.
+
+3. WHICH FILTER ORDER WAS MOST SUITABLE?
+   Mean best score per tier (main contexts):  Low 0.760  Medium 0.737  High 0.707
+   12 kHz Drive End                             winner is Low tier, order 28 (29 multiplies per sample)
+      fixed order sweep, FIR Hamming       order 50 (score 0.693 of best 0.696, attenuation 14.3 dB); lowest order meeting the Medium spec: 200 (score 0.689)
+      fixed order sweep, FIR Equiripple    order 50 (score 0.696 of best 0.696, attenuation 35.7 dB); lowest order meeting the Medium spec: 100 (score 0.696)
+      fixed order sweep, IIR Butterworth   order 4 (score 0.707 of best 0.707, attenuation 7.2 dB); no tested order meets the Medium spec
+      fixed order sweep, IIR Chebyshev1    order 4 (score 0.726 of best 0.726, attenuation 5.4 dB); lowest order meeting the Medium spec: 16 (score 0.635)
+      fixed order sweep, IIR Elliptic      order 4 (score 0.726 of best 0.726, attenuation 5.5 dB); lowest order meeting the Medium spec: 12 (score 0.631)
+   12 kHz Fan End                               winner is Low tier, order 32 (33 multiplies per sample)
+      fixed order sweep, FIR Hamming       order 50 (score 0.718 of best 0.718, attenuation 14.3 dB); lowest order meeting the Medium spec: 200 (score 0.679)
+      fixed order sweep, FIR Equiripple    order 50 (score 0.670 of best 0.686, attenuation 36.7 dB); lowest order meeting the Medium spec: 100 (score 0.686)
+      fixed order sweep, IIR Butterworth   order 6 (score 0.735 of best 0.735, attenuation 8.6 dB); no tested order meets the Medium spec
+      fixed order sweep, IIR Chebyshev1    order 4 (score 0.690 of best 0.715, attenuation 4.6 dB); lowest order meeting the Medium spec: 16 (score 0.631)
+      fixed order sweep, IIR Elliptic      order 4 (score 0.693 of best 0.709, attenuation 4.6 dB); lowest order meeting the Medium spec: 12 (score 0.576)
+   48 kHz Drive End                             winner is Low tier, order 110 (111 multiplies per sample)
+      fixed order sweep, FIR Hamming       order 200 (score 0.761 of best 0.765, attenuation 14.3 dB); lowest order meeting the Medium spec: 800 (score 0.763)
+      fixed order sweep, FIR Equiripple    order 200 (score 0.747 of best 0.771, attenuation 36.0 dB); lowest order meeting the Medium spec: 400 (score 0.771)
+      fixed order sweep, IIR Butterworth   order 4 (score 0.774 of best 0.774, attenuation 6.1 dB); no tested order meets the Medium spec
+      fixed order sweep, IIR Chebyshev1    order 4 (score 0.780 of best 0.780, attenuation 4.2 dB); lowest order meeting the Medium spec: 16 (score 0.704)
+      fixed order sweep, IIR Elliptic      order 4 (score 0.780 of best 0.780, attenuation 4.3 dB); lowest order meeting the Medium spec: 12 (score 0.705)
+   OBSERVATION basis: the order is set by the specification tier, not chosen by hand. Within a tier every family meets the same measured spec. A higher order is only worth it if its score rises by more than the margin.
+
+4. CAN ONE FILTER CONFIGURATION WORK ACROSS ALL RECORDINGS?
+   Held out results, mean over main contexts (score / accuracy / line contrast dB):
+     A universal        0.732 / 0.70 / 13.03
+     B per fs+end       0.757 / 0.70 / 13.43
+     C per fault+size   0.728 / 0.76 / 13.08
+   OBSERVATION: yes. A single configuration was not clearly beaten on held out recordings.
+
+5. DOES THE OPTIMAL FILTER CHANGE WITH SAMPLING FREQUENCY?
+   12k_DE vs 48k_DE (different recordings, so this mixes rate and recording differences):
+     12k_DE         winner FIR Equiripple, Low tier, 2650-4150 Hz, order 28, accuracy 0.55, line contrast 13.00 dB
+     48k_DE         winner FIR Equiripple, Low tier, 2650-4150 Hz, order 110, accuracy 0.69, line contrast 14.30 dB
+     12k_DE winner used on 48k_DE: regret 0.000 (measured in stage 4)
+     48k_DE winner used on 12k_DE: regret 0.000 (measured in stage 4)
+     OBSERVATION: the same configuration won in both.
+     The universal configuration (FIR Kaiser, Low tier, 1650-3650 Hz) loses 0.044 in 12k_DE and 0.026 in 48k_DE compared with their own winners (in sample).
+   48k_DE vs 48k_DE_at12k (the SAME recordings, so only the rate differs):
+     48k_DE         winner FIR Equiripple, Low tier, 2650-4150 Hz, order 110, accuracy 0.69, line contrast 14.30 dB
+     48k_DE_at12k   winner FIR Equiripple, Low tier, 2650-4150 Hz, order 28, accuracy 0.69, line contrast 14.32 dB
+     48k_DE winner used on 48k_DE_at12k: regret 0.000 (measured in stage 4)
+     48k_DE_at12k winner used on 48k_DE: regret 0.000 (measured in stage 4)
+     OBSERVATION: the same configuration won in both.
+     The universal configuration (FIR Kaiser, Low tier, 1650-3650 Hz) loses 0.026 in 48k_DE and 0.073 in 48k_DE_at12k compared with their own winners (in sample).
+   OBSERVATION: the 48 kHz winner 2650-4150 Hz lies below 6 kHz, so the extra bandwidth of 48 kHz recordings was not needed for these faults.
+
+6. DOES IT CHANGE BETWEEN DRIVE END AND FAN END?
+   12k_DE vs 12k_FE (different bearings (6205 vs 6203) and different sensor positions):
+     12k_DE         winner FIR Equiripple, Low tier, 2650-4150 Hz, order 28, accuracy 0.55, line contrast 13.00 dB
+     12k_FE         winner FIR Kaiser, Low tier, 1650-3650 Hz, order 32, accuracy 0.86, line contrast 13.36 dB
+     12k_DE winner used on 12k_FE: regret 0.295 (measured in stage 4)
+     12k_FE winner used on 12k_DE: regret 0.044 (measured in stage 4)
+     OBSERVATION: the individual winners DO differ: swapping them costs up to 0.295, more than the 0.03 margin.
+     The universal configuration (FIR Kaiser, Low tier, 1650-3650 Hz) loses 0.044 in 12k_DE and 0.000 in 12k_FE compared with their own winners (in sample).
+
+7. DOES IT CHANGE WITH B, IR AND OR FAULTS?
+   12k_DE         3 levels, own best bands: 1400-4400, 1650-3650; largest regret 0.027; MATERIAL for B
+   12k_FE         3 levels, own best bands: 1650-3650; largest regret 0.004; no material difference
+   48k_DE         3 levels, own best bands: 2500-4000, 2650-10650, 3650-15650; largest regret 0.052; MATERIAL for IR, B
+   48k_DE_at12k   3 levels, own best bands: 1400-4400, 1650-3650, 3650-4650; largest regret 0.034; MATERIAL for B
+   OBSERVATION rule: a level "needs its own filter" only if its own best configuration beats the context winner by more than 0.03 in score or 0.05 in accuracy on that level.
+   Held out check (strategy C, separate filter per fault and size): use strategy A universal: B is not better than A by more than 0.03 (difference 0.025). Strategy C gives no clear gain (difference -0.004), so its extra filters are not justified.
+
+8. DOES IT CHANGE WITH FAULT DIAMETER AND MOTOR LOAD?
+   Fault diameter:
+   12k_DE         4 levels, own best bands: 1400-4400, 3650-4650; largest regret 0.105; MATERIAL for 0.014, 0.028
+   12k_FE         3 levels, own best bands: 1650-3650; largest regret 0.000; no material difference
+   48k_DE         3 levels, own best bands: 2500-4000, 3650-15650, 6650-18650; largest regret 0.036; MATERIAL for 0.007, 0.014, 0.021
+   48k_DE_at12k   3 levels, own best bands: 1400-4400, 2650-4150; largest regret 0.034; MATERIAL for 0.014
+   OBSERVATION rule: a level "needs its own filter" only if its own best configuration beats the context winner by more than 0.03 in score or 0.05 in accuracy on that level.
+   Motor load:
+   12k_DE         4 levels, own best bands: 1400-4400, 2500-4000, 2650-4150; largest regret 0.032; MATERIAL for 2 hp
+   12k_FE         4 levels, own best bands: 1650-3650; largest regret 0.007; no material difference
+   48k_DE         4 levels, own best bands: 2500-4000, 2650-4150; largest regret 0.016; MATERIAL for 1 hp, 2 hp
+   48k_DE_at12k   4 levels, own best bands: 1400-4400, 2650-4150; largest regret 0.029; MATERIAL for 2 hp
+   OBSERVATION rule: a level "needs its own filter" only if its own best configuration beats the context winner by more than 0.03 in score or 0.05 in accuracy on that level.
+
+9. ONE UNIVERSAL FILTER OR SEVERAL OPTIMIZED CONFIGURATIONS?
+   DECISION: use strategy A universal: B is not better than A by more than 0.03 (difference 0.025). Strategy C gives no clear gain (difference -0.004), so its extra filters are not justified.
+   Recommended configuration (one setting, redesigned for each sampling rate):
+     12 kHz Drive End                             FIR Kaiser, Low tier, 1650-3650 Hz, order 32
+     12 kHz Fan End                               FIR Kaiser, Low tier, 1650-3650 Hz, order 32
+     48 kHz Drive End                             FIR Kaiser, Low tier, 1650-3650 Hz, order 130
+   Robustness of each context winner to the score weights:
+     12k_DE   diagnostic      weights: same winner
+     12k_DE   implementation  weights: FIR Kaiser, Low tier, 1400-4400 Hz, order 32 (its balanced score 0.718 vs winner 0.732)
+     12k_FE   diagnostic      weights: FIR Hamming, Low tier, 1650-3650 Hz, order 52 (its balanced score 0.764 vs winner 0.769)
+     12k_FE   implementation  weights: FIR Equiripple, Low tier, 1650-3650 Hz, order 26 (its balanced score 0.760 vs winner 0.769)
+     48k_DE   diagnostic      weights: FIR Blackman, Medium tier, 2650-4150 Hz, order 652 (its balanced score 0.767 vs winner 0.781)
+     48k_DE   implementation  weights: FIR Equiripple, Low tier, 2650-10650 Hz, order 98 (its balanced score 0.780 vs winner 0.781)
+
+HOW TO CARRY THIS INTO THE MAIN PROJECT (not done by this script)
+   cfg.passBand    = [f1 f2] of the recommended band
+   localFilterSpec = transition, Rp and Rs of the recommended tier
+   The main code already designs every family to the lowest order that meets that spec.
+
+LIMITATIONS
+   - At most 1 recording per fault, size and load; results describe these recordings.
+   - Factor regrets (questions 7 and 8) are in sample; the strategy test is held out.
+   - The score weights are a choice; the winner is also checked under two other weightings.
+   - No SNR or noise removal is claimed: there is no clean reference for a faulty bearing.
+   - Healthy recordings are 48 kHz and were resampled for the 12 kHz contexts (see selected_records.csv).
+   - GENERAL: CWRU ball faults are known to give weak envelope lines, so ball accuracy can stay low with any filter.

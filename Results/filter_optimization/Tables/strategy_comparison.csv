@@ -1,0 +1,13 @@
+Strategy,Context,HeldOutFaultRecords,HeldOutHealthyRecords,Accuracy,FalseAlarmRate,LineContrast_dB,Separation,Score
+"A universal","12 kHz Drive End",44,4,0.545455,0,12.2978,2.62566,0.681599
+"A universal","12 kHz Fan End",36,4,0.861111,0,13.3851,3.14914,0.768073
+"A universal","48 kHz Drive End",35,4,0.685714,0,13.4,2.58236,0.746611
+"A universal","MEAN OF CONTEXTS",,,0.697427,0,13.0276,,0.732094
+"B per fs+end","12 kHz Drive End",44,4,0.545455,0,12.997,3.09571,0.731568
+"B per fs+end","12 kHz Fan End",36,4,0.861111,0,13.3279,3.16093,0.767898
+"B per fs+end","48 kHz Drive End",35,4,0.685714,0,13.9756,3.01632,0.772538
+"B per fs+end","MEAN OF CONTEXTS",,,0.697427,0,13.4335,,0.757335
+"C per fault+size","12 kHz Drive End",44,4,0.681818,0.5,12.3517,3.22506,0.682222
+"C per fault+size","12 kHz Fan End",36,4,0.833333,0.5,13.1817,3.13455,0.725035
+"C per fault+size","48 kHz Drive End",35,4,0.771429,0.5,13.7115,3.57987,0.777571
+"C per fault+size","MEAN OF CONTEXTS",,,0.762193,0.5,13.0816,,0.728276

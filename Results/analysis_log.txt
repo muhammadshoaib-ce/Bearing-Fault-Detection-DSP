@@ -1,0 +1,10 @@
+=== BEARING FAULT DETECTION USING VIBRATION SIGNAL PROCESSING ===
+Run 19-Dec-2026 19:17:31
+
+[1] DATASET LOADING AND SAMPLING FREQUENCY
+{Error using <a href="matlab:matlab.internal.language.introspective.errorDocCallback('main_bearing_fault_analysis>localGetRecords')" style="font-weight:bold">main_bearing_fault_analysis>localGetRecords</a>
+Selection cancelled. All four conditions are needed for a comparative analysis.
+
+Error in <a href="matlab:matlab.internal.language.introspective.errorDocCallback('main_bearing_fault_analysis', 'C:\Users\muham\Desktop\DSP LAB Project\src\main_bearing_fault_analysis.m', 32)" style="font-weight:bold">main_bearing_fault_analysis</a> (<a href="matlab: opentoline('C:\Users\muham\Desktop\DSP LAB Project\src\main_bearing_fault_analysis.m',32,0)">line 32</a>)
+records = localGetRecords(cfg);
+} 

@@ -1,0 +1,448 @@
+=== FILTER, CUTOFF AND ORDER OPTIMIZATION STUDY ===
+Run 13-Dec-2026 21:46:25, quick mode: no
+Full mode: this takes roughly 10 to 30 minutes, depending on the computer.
+
+[1] DATASET CATALOGUE, SELECTION AND LOADING
+  161 .mat files found, 161 understood from folder and file names
+
+  Context                                      Normal   OR   IR    B  Fault sizes (in)           Loads (hp) Resampled
+  12 kHz Drive End                                  4   12   16   16  0.007 0.014 0.021 0.028    0 1 2 3    4 of 48
+  12 kHz Fan End                                    4   12   12   12  0.007 0.014 0.021          0 1 2 3    4 of 40
+  48 kHz Drive End                                  4   12   11   12  0.007 0.014 0.021          0 1 2 3    0 of 39
+  48 kHz Drive End resampled to 12 kHz              4   12   11   12  0.007 0.014 0.021          0 1 2 3    39 of 39
+  Missing or unusable combinations: 42 (listed in missing_combinations.csv)
+
+  Fault rates span 87.8 to 162.2 Hz. Fastest rate 162.2 Hz.
+  Passband grid rules (resonance band, NOT the fault rates):
+    lower edge >= 650 Hz  = max(500, 4 x fastest fault rate), so the band sits
+                          above the fault rate harmonics themselves
+    width      >= 1000 Hz  = max(1000, 2 x 3 harmonics x fastest rate), so the
+                          envelope keeps 3 harmonics of every fault rate
+    12 kHz Drive End                             upper edge <=  5150 Hz (Nyquist  6000 Hz),  33 bands
+    12 kHz Fan End                               upper edge <=  5150 Hz (Nyquist  6000 Hz),  33 bands
+    48 kHz Drive End                             upper edge <= 22400 Hz (Nyquist 24000 Hz), 241 bands
+    48 kHz Drive End resampled to 12 kHz         upper edge <=  5150 Hz (Nyquist  6000 Hz),  33 bands
+  [OK] 35.4 s
+
+[2] SPECTRAL INSPECTION (where faults add energy over healthy)
+  12 kHz Drive End                             strongest common rise  19.1 dB at 3000-3500 Hz, main code rule band 2500-4000 Hz
+  12 kHz Fan End                               strongest common rise  21.8 dB at 3000-3500 Hz, main code rule band 2500-4000 Hz
+  48 kHz Drive End                             strongest common rise  18.8 dB at 3000-3500 Hz, main code rule band 2500-4000 Hz
+  48 kHz Drive End resampled to 12 kHz         strongest common rise  18.8 dB at 3000-3500 Hz, main code rule band 2500-4000 Hz
+  [OK] 9.0 s
+
+[3] CUTOFF FREQUENCY SWEEP, screening with a tapered frequency domain bandpass
+  Each band edge has a 300 Hz raised cosine taper. Screening only ranks
+  the passbands. The filters that would really be used are tested in stage 4.
+      12k_DE screening  25 % (12 of 48 records, 3 s)
+      12k_DE screening  50 % (24 of 48 records, 7 s)
+      12k_DE screening  75 % (36 of 48 records, 10 s)
+      12k_DE screening 100 % (48 of 48 records, 14 s)
+  12 kHz Drive End                              33 bands x 48 records in  14.3 s. Best 2650-4150 Hz (score 0.824)
+    best for Outer race  3150-4150 Hz
+    best for Inner race  3650-4650 Hz
+    best for Ball        3900-4900 Hz
+      12k_FE screening  25 % (10 of 40 records, 3 s)
+      12k_FE screening  50 % (20 of 40 records, 6 s)
+      12k_FE screening  75 % (30 of 40 records, 9 s)
+      12k_FE screening 100 % (40 of 40 records, 12 s)
+  12 kHz Fan End                                33 bands x 40 records in  12.1 s. Best 2250-3750 Hz (score 0.892)
+    best for Outer race  1650-3650 Hz
+    best for Inner race  1650-3650 Hz
+    best for Ball        2250-3750 Hz
+      48k_DE screening  26 % (10 of 39 records, 80 s)
+      48k_DE screening  51 % (20 of 39 records, 167 s)
+      48k_DE screening  77 % (30 of 39 records, 250 s)
+      48k_DE screening 100 % (39 of 39 records, 322 s)
+  48 kHz Drive End                             241 bands x 39 records in 329.8 s. Best 2650-10650 Hz (score 0.822)
+    best for Outer race  6250-7750 Hz
+    best for Inner race  3650-15650 Hz
+    best for Ball        6650-18650 Hz
+      48k_DE_at12k screening  26 % (10 of 39 records, 2 s)
+      48k_DE_at12k screening  51 % (20 of 39 records, 5 s)
+      48k_DE_at12k screening  77 % (30 of 39 records, 8 s)
+      48k_DE_at12k screening 100 % (39 of 39 records, 10 s)
+  48 kHz Drive End resampled to 12 kHz          33 bands x 39 records in  10.1 s. Best 2650-4150 Hz (score 0.837)
+    best for Outer race  1400-4400 Hz
+    best for Inner race  2650-4150 Hz
+    best for Ball        2400-3400 Hz
+  Universal candidate bands (valid at every rate): 2650-4150 Hz, 1650-3650 Hz
+  12 kHz Drive End                             7 candidate bands for stage 4
+      2650-4150 Hz   screening top 1, universal 1
+      1400-4400 Hz   screening top 2
+      3650-4650 Hz   screening top 3, best for IR
+      3150-4150 Hz   best for OR
+      3900-4900 Hz   best for B
+      1650-3650 Hz   universal 2
+      2500-4000 Hz   main code rule
+  12 kHz Fan End                               6 candidate bands for stage 4
+      2250-3750 Hz   screening top 1, best for B
+      3150-4150 Hz   screening top 2
+      650-3650 Hz    screening top 3
+      1650-3650 Hz   best for OR, best for IR, universal 2
+      2650-4150 Hz   universal 1
+      2500-4000 Hz   main code rule
+  48 kHz Drive End                             8 candidate bands for stage 4
+      2650-10650 Hz  screening top 1
+      2650-4150 Hz   screening top 2, universal 1
+      2650-6650 Hz   screening top 3
+      6250-7750 Hz   best for OR
+      3650-15650 Hz  best for IR
+      6650-18650 Hz  best for B
+      1650-3650 Hz   universal 2
+      2500-4000 Hz   main code rule
+  48 kHz Drive End resampled to 12 kHz         6 candidate bands for stage 4
+      2650-4150 Hz   screening top 1, best for IR, universal 1
+      1400-4400 Hz   screening top 2, best for OR
+      3650-4650 Hz   screening top 3
+      2400-3400 Hz   best for B
+      1650-3650 Hz   universal 2
+      2500-4000 Hz   main code rule
+  [OK] 391.2 s
+
+[4] REAL FILTER EVALUATION
+  Tiers (the same specification for every family inside a tier):
+    Low     transition  600 Hz, ripple <= 1.0 dB, attenuation >= 30 dB
+    Medium  transition  300 Hz, ripple <= 1.0 dB, attenuation >= 40 dB
+    High    transition  150 Hz, ripple <= 0.5 dB, attenuation >= 60 dB
+  All filters run forwards then backwards (zero phase, as in the main code),
+  so every family gets the same squared magnitude and no phase shift.
+          12k_DE  25 % (35 of 140 designs, 24 s)
+          12k_DE  50 % (70 of 140 designs, 52 s)
+          12k_DE  75 % (105 of 140 designs, 82 s)
+          12k_DE 100 % (140 of 140 designs, 111 s)
+  12 kHz Drive End                             147 configurations, 140 valid, 7 invalid, 118.4 s
+    Rank Family           Tier    Band Hz       Order   Mults    Acc Line dB    Sep   Score
+    1    FIR Equiripple   Low     2650-4150        28      29   0.55   13.00   3.10   0.732
+    2    FIR Kaiser       Low     2650-4150        32      33   0.55   13.00   3.11   0.728
+    3    FIR Hamming      Low     2650-4150        52      53   0.55   12.98   3.11   0.720
+    4    FIR Kaiser       Low     1400-4400        32      33   0.57   12.40   3.18   0.718
+    5    FIR Kaiser       Low     2500-4000        32      33   0.55   12.80   2.95   0.717
+    6    FIR Blackman     Low     2650-4150        78      79   0.55   12.97   3.12   0.714
+    7    FIR Hamming      Low     2500-4000        52      53   0.55   12.84   2.97   0.713
+    8    FIR Equiripple   Low     2500-4000        28      29   0.55   12.82   2.89   0.709
+    Unfiltered signal: accuracy 0.57, line contrast 9.54 dB (12k_DE)
+          12k_FE  25 % (30 of 120 designs, 19 s)
+          12k_FE  50 % (60 of 120 designs, 41 s)
+          12k_FE  75 % (90 of 120 designs, 62 s)
+          12k_FE 100 % (120 of 120 designs, 85 s)
+  12 kHz Fan End                               126 configurations, 120 valid, 6 invalid, 88.4 s
+    Rank Family           Tier    Band Hz       Order   Mults    Acc Line dB    Sep   Score
+    1    FIR Kaiser       Low     1650-3650        32      33   0.86   13.36   3.15   0.769
+    2    FIR Hamming      Low     1650-3650        52      53   0.86   13.41   3.16   0.764
+    3    FIR Equiripple   Low     1650-3650        26      27   0.86   13.22   3.15   0.760
+    4    FIR Blackman     Low     1650-3650        78      79   0.86   13.42   3.16   0.758
+    5    IIR Butterworth  Low     2250-3750        12      31   0.86   13.20   3.21   0.746
+    6    FIR Equiripple   Medium  2250-3750        64      65   0.83   12.95   3.23   0.732
+    7    FIR Kaiser       Medium  2250-3750        90      91   0.83   13.12   3.21   0.732
+    8    FIR Hamming      Medium  2250-3750       120     121   0.83   13.11   3.21   0.725
+    Unfiltered signal: accuracy 0.83, line contrast 5.84 dB (12k_FE)
+          48k_DE  25 % (40 of 157 designs, 103 s)
+          48k_DE  50 % (79 of 157 designs, 212 s)
+          48k_DE  75 % (118 of 157 designs, 311 s)
+          48k_DE 100 % (157 of 157 designs, 402 s)
+  48 kHz Drive End                             168 configurations, 157 valid, 11 invalid, 518.7 s
+    Rank Family           Tier    Band Hz       Order   Mults    Acc Line dB    Sep   Score
+    1    FIR Equiripple   Low     2650-4150       110     111   0.69   14.30   3.08   0.781
+    2    FIR Equiripple   Low     2650-10650       98      99   0.69   14.20   3.19   0.780
+    3    FIR Kaiser       Low     2650-4150       124     125   0.69   14.29   3.07   0.778
+    4    FIR Kaiser       Low     2500-4000       120     121   0.71   14.01   2.89   0.777
+    5    FIR Kaiser       Low     2650-10650      130     131   0.69   14.11   3.19   0.774
+    6    FIR Equiripple   Low     2650-6650       100     101   0.69   13.94   3.10   0.774
+    7    FIR Hamming      Low     2650-4150       204     205   0.69   14.30   3.07   0.772
+    8    FIR Hamming      Low     2500-4000       204     205   0.71   13.99   2.91   0.771
+    Unfiltered signal: accuracy 0.71, line contrast 10.80 dB (48k_DE)
+          48k_DE_at12k  25 % (30 of 120 designs, 18 s)
+          48k_DE_at12k  50 % (60 of 120 designs, 38 s)
+          48k_DE_at12k  75 % (90 of 120 designs, 57 s)
+          48k_DE_at12k 100 % (120 of 120 designs, 75 s)
+  48 kHz Drive End resampled to 12 kHz         126 configurations, 120 valid, 6 invalid, 78.4 s
+    Rank Family           Tier    Band Hz       Order   Mults    Acc Line dB    Sep   Score
+    1    FIR Equiripple   Low     2650-4150        28      29   0.69   14.32   3.05   0.768
+    2    FIR Kaiser       Low     2650-4150        32      33   0.69   14.30   3.05   0.762
+    3    FIR Hamming      Low     2650-4150        52      53   0.69   14.29   3.04   0.755
+    4    FIR Blackman     Low     2650-4150        78      79   0.69   14.30   3.05   0.748
+    5    FIR Kaiser       Low     2500-4000        32      33   0.71   14.02   2.90   0.747
+    6    FIR Kaiser       Low     1400-4400        32      33   0.71   13.69   3.14   0.746
+    7    IIR Butterworth  Low     2650-4150        14      36   0.69   14.36   3.05   0.744
+    8    FIR Hamming      Low     2500-4000        52      53   0.71   13.99   2.92   0.741
+    Unfiltered signal: accuracy 0.71, line contrast 10.73 dB (48k_DE_at12k)
+  [OK] 846.6 s
+
+[5] FIXED ORDER SWEEP at each context's best passband
+[Warning: Failed to converge after 11 iterations.  This is likely due to machine rounding
+error.  If the number of iterations exceeds 3, the design may be correct, but should be
+verified with an FFT.] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('firpm>remezm', 'C:\Program Files\MATLAB\R2023b\toolbox\signal\signal\firpm.m', 256)" style="font-weight:bold">firpm>remezm</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2023b\toolbox\signal\signal\firpm.m',256,0)">line 256</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('firpm', 'C:\Program Files\MATLAB\R2023b\toolbox\signal\signal\firpm.m', 146)" style="font-weight:bold">firpm</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2023b\toolbox\signal\signal\firpm.m',146,0)">line 146</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('filter_optimization_study>localDesignFixed', 'C:\Users\muham\Desktop\DSP LAB Project\Code\filter_optimization_study.m', 1716)" style="font-weight:bold">filter_optimization_study>localDesignFixed</a> (<a href="matlab: opentoline('C:\Users\muham\Desktop\DSP LAB Project\Code\filter_optimization_study.m',1716,0)">line 1716</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('filter_optimization_study>localOrderSweep', 'C:\Users\muham\Desktop\DSP LAB Project\Code\filter_optimization_study.m', 1929)" style="font-weight:bold">filter_optimization_study>localOrderSweep</a> (<a href="matlab: opentoline('C:\Users\muham\Desktop\DSP LAB Project\Code\filter_optimization_study.m',1929,0)">line 1929</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('filter_optimization_study', 'C:\Users\muham\Desktop\DSP LAB Project\Code\filter_optimization_study.m', 269)" style="font-weight:bold">filter_optimization_study</a> (<a href="matlab: opentoline('C:\Users\muham\Desktop\DSP LAB Project\Code\filter_optimization_study.m',269,0)">line 269</a>)] 
+  12 kHz Drive End                             band 2650-4150 Hz, 25 designs, 21.4 s
+    FIR_Hamming       lowest order within 0.03 of best: order 50 (score 0.693 of best 0.696, attenuation 14.3 dB); lowest order meeting the Medium spec: 200 (score 0.689)
+    FIR_Equiripple    lowest order within 0.03 of best: order 50 (score 0.696 of best 0.696, attenuation 35.7 dB); lowest order meeting the Medium spec: 100 (score 0.696)
+    IIR_Butterworth   lowest order within 0.03 of best: order 4 (score 0.707 of best 0.707, attenuation 7.2 dB); no tested order meets the Medium spec
+    IIR_Chebyshev1    lowest order within 0.03 of best: order 4 (score 0.726 of best 0.726, attenuation 5.4 dB); lowest order meeting the Medium spec: 16 (score 0.635)
+    IIR_Elliptic      lowest order within 0.03 of best: order 4 (score 0.726 of best 0.726, attenuation 5.5 dB); lowest order meeting the Medium spec: 12 (score 0.631)
+[Warning: Failed to converge after 6 iterations.  This is likely due to machine rounding
+error.  If the number of iterations exceeds 3, the design may be correct, but should be
+verified with an FFT.] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('firpm>remezm', 'C:\Program Files\MATLAB\R2023b\toolbox\signal\signal\firpm.m', 256)" style="font-weight:bold">firpm>remezm</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2023b\toolbox\signal\signal\firpm.m',256,0)">line 256</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('firpm', 'C:\Program Files\MATLAB\R2023b\toolbox\signal\signal\firpm.m', 146)" style="font-weight:bold">firpm</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2023b\toolbox\signal\signal\firpm.m',146,0)">line 146</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('filter_optimization_study>localDesignFixed', 'C:\Users\muham\Desktop\DSP LAB Project\Code\filter_optimization_study.m', 1716)" style="font-weight:bold">filter_optimization_study>localDesignFixed</a> (<a href="matlab: opentoline('C:\Users\muham\Desktop\DSP LAB Project\Code\filter_optimization_study.m',1716,0)">line 1716</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('filter_optimization_study>localOrderSweep', 'C:\Users\muham\Desktop\DSP LAB Project\Code\filter_optimization_study.m', 1929)" style="font-weight:bold">filter_optimization_study>localOrderSweep</a> (<a href="matlab: opentoline('C:\Users\muham\Desktop\DSP LAB Project\Code\filter_optimization_study.m',1929,0)">line 1929</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('filter_optimization_study', 'C:\Users\muham\Desktop\DSP LAB Project\Code\filter_optimization_study.m', 269)" style="font-weight:bold">filter_optimization_study</a> (<a href="matlab: opentoline('C:\Users\muham\Desktop\DSP LAB Project\Code\filter_optimization_study.m',269,0)">line 269</a>)] 
+  12 kHz Fan End                               band 1650-3650 Hz, 25 designs, 14.0 s
+    FIR_Hamming       lowest order within 0.03 of best: order 50 (score 0.718 of best 0.718, attenuation 14.3 dB); lowest order meeting the Medium spec: 200 (score 0.679)
+    FIR_Equiripple    lowest order within 0.03 of best: order 50 (score 0.670 of best 0.686, attenuation 36.7 dB); lowest order meeting the Medium spec: 100 (score 0.686)
+    IIR_Butterworth   lowest order within 0.03 of best: order 6 (score 0.735 of best 0.735, attenuation 8.6 dB); no tested order meets the Medium spec
+    IIR_Chebyshev1    lowest order within 0.03 of best: order 4 (score 0.690 of best 0.715, attenuation 4.6 dB); lowest order meeting the Medium spec: 16 (score 0.631)
+    IIR_Elliptic      lowest order within 0.03 of best: order 4 (score 0.693 of best 0.709, attenuation 4.6 dB); lowest order meeting the Medium spec: 12 (score 0.576)
+[Warning: Failed to converge after 9 iterations.  This is likely due to machine rounding
+error.  If the number of iterations exceeds 3, the design may be correct, but should be
+verified with an FFT.] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('firpm>remezm', 'C:\Program Files\MATLAB\R2023b\toolbox\signal\signal\firpm.m', 256)" style="font-weight:bold">firpm>remezm</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2023b\toolbox\signal\signal\firpm.m',256,0)">line 256</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('firpm', 'C:\Program Files\MATLAB\R2023b\toolbox\signal\signal\firpm.m', 146)" style="font-weight:bold">firpm</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2023b\toolbox\signal\signal\firpm.m',146,0)">line 146</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('filter_optimization_study>localDesignFixed', 'C:\Users\muham\Desktop\DSP LAB Project\Code\filter_optimization_study.m', 1716)" style="font-weight:bold">filter_optimization_study>localDesignFixed</a> (<a href="matlab: opentoline('C:\Users\muham\Desktop\DSP LAB Project\Code\filter_optimization_study.m',1716,0)">line 1716</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('filter_optimization_study>localOrderSweep', 'C:\Users\muham\Desktop\DSP LAB Project\Code\filter_optimization_study.m', 1929)" style="font-weight:bold">filter_optimization_study>localOrderSweep</a> (<a href="matlab: opentoline('C:\Users\muham\Desktop\DSP LAB Project\Code\filter_optimization_study.m',1929,0)">line 1929</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('filter_optimization_study', 'C:\Users\muham\Desktop\DSP LAB Project\Code\filter_optimization_study.m', 269)" style="font-weight:bold">filter_optimization_study</a> (<a href="matlab: opentoline('C:\Users\muham\Desktop\DSP LAB Project\Code\filter_optimization_study.m',269,0)">line 269</a>)] 
+  48 kHz Drive End                             band 2650-4150 Hz, 25 designs, 57.4 s
+    FIR_Hamming       lowest order within 0.03 of best: order 200 (score 0.761 of best 0.765, attenuation 14.3 dB); lowest order meeting the Medium spec: 800 (score 0.763)
+    FIR_Equiripple    lowest order within 0.03 of best: order 200 (score 0.747 of best 0.771, attenuation 36.0 dB); lowest order meeting the Medium spec: 400 (score 0.771)
+    IIR_Butterworth   lowest order within 0.03 of best: order 4 (score 0.774 of best 0.774, attenuation 6.1 dB); no tested order meets the Medium spec
+    IIR_Chebyshev1    lowest order within 0.03 of best: order 4 (score 0.780 of best 0.780, attenuation 4.2 dB); lowest order meeting the Medium spec: 16 (score 0.704)
+    IIR_Elliptic      lowest order within 0.03 of best: order 4 (score 0.780 of best 0.780, attenuation 4.3 dB); lowest order meeting the Medium spec: 12 (score 0.705)
+  [OK] 98.7 s
+
+[6] STRATEGY COMPARISON (filters chosen on some loads, tested on another)
+  Validation: leave one motor load out, 60 universal configurations available to strategy A
+  Strategy          Context                                     Acc FalseA  Line dB     Sep   Score
+  A universal       12 kHz Drive End                           0.55   0.00    12.30    2.63   0.682
+  A universal       12 kHz Fan End                             0.86   0.00    13.39    3.15   0.768
+  A universal       48 kHz Drive End                           0.69   0.00    13.40    2.58   0.747
+  A universal       MEAN OF CONTEXTS                           0.70   0.00    13.03     NaN   0.732
+  B per fs+end      12 kHz Drive End                           0.55   0.00    13.00    3.10   0.732
+  B per fs+end      12 kHz Fan End                             0.86   0.00    13.33    3.16   0.768
+  B per fs+end      48 kHz Drive End                           0.69   0.00    13.98    3.02   0.773
+  B per fs+end      MEAN OF CONTEXTS                           0.70   0.00    13.43     NaN   0.757
+  C per fault+size  12 kHz Drive End                           0.68   0.50    12.35    3.23   0.682
+  C per fault+size  12 kHz Fan End                             0.83   0.50    13.18    3.13   0.725
+  C per fault+size  48 kHz Drive End                           0.77   0.50    13.71    3.58   0.778
+  C per fault+size  MEAN OF CONTEXTS                           0.76   0.50    13.08     NaN   0.728
+  Decision rule: a more complex strategy must beat a simpler one by more than
+  0.03 in held out score, without losing accuracy, before it is preferred.
+  Verdict: use strategy A universal: B is not better than A by more than 0.03 (difference 0.025). Strategy C gives no clear gain (difference -0.004), so its extra filters are not justified.
+  [OK] 2.6 s
+
+[7] FACTOR INVESTIGATION
+  Score of each context's winner when used on another context (rows = winner of,
+  columns = used on). Regret = own winner score minus this score.
+                          12k_DE        12k_FE        48k_DE  48k_DE_at12k
+  12k_DE                   0.732         0.474         0.781         0.768
+  12k_FE                   0.688         0.769         0.754         0.695
+  48k_DE                   0.732         0.474         0.781         0.768
+  48k_DE_at12k             0.732         0.474         0.781         0.768
+  Own best configuration per level vs the context winner (in sample)
+  Context        Factor     Level        n Own best family  Own band      Regret Material
+  12k_DE         FaultType  OR          12 FIR Equiripple   1400-4400      0.014       no
+  12k_DE         FaultType  IR          16 FIR Equiripple   1400-4400      0.022       no
+  12k_DE         FaultType  B           16 FIR Kaiser       1650-3650      0.027      yes
+  12k_DE         Diameter   0.007       12 FIR Equiripple   1400-4400      0.007       no
+  12k_DE         Diameter   0.014       12 FIR Kaiser       1400-4400      0.018      yes
+  12k_DE         Diameter   0.021       12 FIR Equiripple   1400-4400      0.015       no
+  12k_DE         Diameter   0.028        8 FIR Kaiser       3650-4650      0.105      yes
+  12k_DE         Load       0 hp        11 FIR Equiripple   2650-4150      0.000       no
+  12k_DE         Load       1 hp        11 FIR Kaiser       2650-4150      0.000       no
+  12k_DE         Load       2 hp        11 FIR Kaiser       1400-4400      0.032      yes
+  12k_DE         Load       3 hp        11 FIR Equiripple   2500-4000      0.009       no
+  12k_FE         FaultType  OR          12 FIR Kaiser       1650-3650      0.000       no
+  12k_FE         FaultType  IR          12 FIR Equiripple   1650-3650      0.002       no
+  12k_FE         FaultType  B           12 FIR Equiripple   1650-3650      0.004       no
+  12k_FE         Diameter   0.007       12 FIR Kaiser       1650-3650      0.000       no
+  12k_FE         Diameter   0.014       12 FIR Kaiser       1650-3650      0.000       no
+  12k_FE         Diameter   0.021       12 FIR Kaiser       1650-3650      0.000       no
+  12k_FE         Load       0 hp         9 FIR Equiripple   1650-3650      0.002       no
+  12k_FE         Load       1 hp         9 FIR Kaiser       1650-3650      0.000       no
+  12k_FE         Load       2 hp         9 FIR Equiripple   1650-3650      0.007       no
+  12k_FE         Load       3 hp         9 FIR Kaiser       1650-3650      0.000       no
+  48k_DE         FaultType  OR          12 FIR Equiripple   2650-10650     0.004       no
+  48k_DE         FaultType  IR          11 FIR Equiripple   3650-15650     0.052      yes
+  48k_DE         FaultType  B           12 FIR Kaiser       2500-4000      0.032      yes
+  48k_DE         Diameter   0.007       12 FIR Equiripple   6650-18650     0.036      yes
+  48k_DE         Diameter   0.014       11 FIR Kaiser       2500-4000      0.022      yes
+  48k_DE         Diameter   0.021       12 FIR Equiripple   3650-15650     0.034      yes
+  48k_DE         Load       0 hp         8 FIR Equiripple   2650-4150      0.000       no
+  48k_DE         Load       1 hp         9 FIR Hamming      2650-4150      0.008      yes
+  48k_DE         Load       2 hp         9 FIR Kaiser       2500-4000      0.016      yes
+  48k_DE         Load       3 hp         9 FIR Equiripple   2650-4150      0.000       no
+  48k_DE_at12k   FaultType  OR          12 FIR Kaiser       1400-4400      0.017       no
+  48k_DE_at12k   FaultType  IR          11 FIR Equiripple   3650-4650      0.017       no
+  48k_DE_at12k   FaultType  B           12 FIR Kaiser       1650-3650      0.034      yes
+  48k_DE_at12k   Diameter   0.007       12 FIR Equiripple   1400-4400      0.016       no
+  48k_DE_at12k   Diameter   0.014       11 FIR Equiripple   1400-4400      0.034      yes
+  48k_DE_at12k   Diameter   0.021       12 FIR Equiripple   2650-4150      0.000       no
+  48k_DE_at12k   Load       0 hp         8 FIR Kaiser       2650-4150      0.001       no
+  48k_DE_at12k   Load       1 hp         9 FIR Equiripple   2650-4150      0.000       no
+  48k_DE_at12k   Load       2 hp         9 FIR Kaiser       1400-4400      0.029      yes
+  48k_DE_at12k   Load       3 hp         9 FIR Equiripple   2650-4150      0.000       no
+  Material = regret above 0.03 or accuracy gain above 0.05. These numbers are
+  in sample (chosen and scored on the same records), so they lean optimistic.
+  [OK] 15.0 s
+
+[8] SUMMARY AND RECOMMENDATION
+
+======================================================================
+FILTER OPTIMIZATION: FINAL DECISION REPORT
+======================================================================
+Generated 13-Dec-2026 22:09. Quick mode: no. Validation: leave one motor load out.
+OBSERVATION = measured on these recordings. GENERAL = textbook background.
+Scores run 0 to 1 and are scaled WITHIN each context, so compare scores
+inside one context. Accuracy and line contrast (dB) can be compared across.
+
+  12 kHz Drive End                              4 healthy, 12 OR, 16 IR, 16 B recordings
+  12 kHz Fan End                                4 healthy, 12 OR, 12 IR, 12 B recordings
+  48 kHz Drive End                              4 healthy, 12 OR, 11 IR, 12 B recordings
+  48 kHz Drive End resampled to 12 kHz          4 healthy, 12 OR, 11 IR, 12 B recordings
+
+1. WHICH FILTER TYPE PERFORMED BEST OVERALL?
+   Best score reached by each family (best band and tier), per context:
+   Family                   12k_DE        12k_FE        48k_DE  48k_DE_at12k  Mean(main)
+   FIR Kaiser                0.728         0.769         0.778         0.762       0.758
+   FIR Equiripple            0.732         0.760         0.781         0.768       0.758
+   FIR Hamming               0.720         0.764         0.772         0.755       0.752
+   FIR Blackman              0.714         0.758         0.768         0.748       0.747
+   IIR Butterworth           0.702         0.746         0.750         0.744       0.733
+   IIR Elliptic              0.705         0.708         0.733         0.728       0.715
+   IIR Chebyshev1            0.692         0.710         0.723         0.716       0.708
+   OBSERVATION: FIR Kaiser had the highest mean, but FIR Equiripple, FIR Hamming, FIR Blackman, IIR Butterworth are within 0.03 of it, so these families are practically equal here. Choose among them on cost and phase (see filter_ranking.csv).
+   12 kHz Drive End                             winner: FIR Equiripple, Low tier, 2650-4150 Hz, order 28
+   12 kHz Fan End                               winner: FIR Kaiser, Low tier, 1650-3650 Hz, order 32
+   48 kHz Drive End                             winner: FIR Equiripple, Low tier, 2650-4150 Hz, order 110
+   48 kHz Drive End resampled to 12 kHz         winner: FIR Equiripple, Low tier, 2650-4150 Hz, order 28
+   GENERAL: FIR filters have exactly linear phase and cannot go unstable. IIR filters reach the same magnitude spec with far fewer multiplies but bend the phase; forward-backward filtering (as used here and in the main code) removes that phase effect offline, but not in a real time, one pass system.
+
+2. WHICH CUTOFF FREQUENCY RANGE PRODUCED THE BEST RESULTS?
+   12 kHz Drive End                             best band 2650-4150 Hz (score 0.732); best filter on the main code rule band 2500-4000 Hz scored 0.717
+   12 kHz Fan End                               best band 1650-3650 Hz (score 0.769); best filter on the main code rule band 2500-4000 Hz scored 0.700
+   48 kHz Drive End                             best band 2650-4150 Hz (score 0.781); best filter on the main code rule band 2500-4000 Hz scored 0.777
+   48 kHz Drive End resampled to 12 kHz         best band 2650-4150 Hz (score 0.768); best filter on the main code rule band 2500-4000 Hz scored 0.747
+   Best single band usable at every rate (strategy A, all data): 1650-3650 Hz
+   OBSERVATION basis: swept bands started at or above 650 Hz and were at least 1000 Hz wide, so the band holds the resonance and not the fault rates (the main code rule band is tested as given). The fault rates (about 88 to 162 Hz) were read from the envelope spectrum of the filtered signal.
+
+3. WHICH FILTER ORDER WAS MOST SUITABLE?
+   Mean best score per tier (main contexts):  Low 0.760  Medium 0.737  High 0.707
+   12 kHz Drive End                             winner is Low tier, order 28 (29 multiplies per sample)
+      fixed order sweep, FIR Hamming       order 50 (score 0.693 of best 0.696, attenuation 14.3 dB); lowest order meeting the Medium spec: 200 (score 0.689)
+      fixed order sweep, FIR Equiripple    order 50 (score 0.696 of best 0.696, attenuation 35.7 dB); lowest order meeting the Medium spec: 100 (score 0.696)
+      fixed order sweep, IIR Butterworth   order 4 (score 0.707 of best 0.707, attenuation 7.2 dB); no tested order meets the Medium spec
+      fixed order sweep, IIR Chebyshev1    order 4 (score 0.726 of best 0.726, attenuation 5.4 dB); lowest order meeting the Medium spec: 16 (score 0.635)
+      fixed order sweep, IIR Elliptic      order 4 (score 0.726 of best 0.726, attenuation 5.5 dB); lowest order meeting the Medium spec: 12 (score 0.631)
+   12 kHz Fan End                               winner is Low tier, order 32 (33 multiplies per sample)
+      fixed order sweep, FIR Hamming       order 50 (score 0.718 of best 0.718, attenuation 14.3 dB); lowest order meeting the Medium spec: 200 (score 0.679)
+      fixed order sweep, FIR Equiripple    order 50 (score 0.670 of best 0.686, attenuation 36.7 dB); lowest order meeting the Medium spec: 100 (score 0.686)
+      fixed order sweep, IIR Butterworth   order 6 (score 0.735 of best 0.735, attenuation 8.6 dB); no tested order meets the Medium spec
+      fixed order sweep, IIR Chebyshev1    order 4 (score 0.690 of best 0.715, attenuation 4.6 dB); lowest order meeting the Medium spec: 16 (score 0.631)
+      fixed order sweep, IIR Elliptic      order 4 (score 0.693 of best 0.709, attenuation 4.6 dB); lowest order meeting the Medium spec: 12 (score 0.576)
+   48 kHz Drive End                             winner is Low tier, order 110 (111 multiplies per sample)
+      fixed order sweep, FIR Hamming       order 200 (score 0.761 of best 0.765, attenuation 14.3 dB); lowest order meeting the Medium spec: 800 (score 0.763)
+      fixed order sweep, FIR Equiripple    order 200 (score 0.747 of best 0.771, attenuation 36.0 dB); lowest order meeting the Medium spec: 400 (score 0.771)
+      fixed order sweep, IIR Butterworth   order 4 (score 0.774 of best 0.774, attenuation 6.1 dB); no tested order meets the Medium spec
+      fixed order sweep, IIR Chebyshev1    order 4 (score 0.780 of best 0.780, attenuation 4.2 dB); lowest order meeting the Medium spec: 16 (score 0.704)
+      fixed order sweep, IIR Elliptic      order 4 (score 0.780 of best 0.780, attenuation 4.3 dB); lowest order meeting the Medium spec: 12 (score 0.705)
+   OBSERVATION basis: the order is set by the specification tier, not chosen by hand. Within a tier every family meets the same measured spec. A higher order is only worth it if its score rises by more than the margin.
+
+4. CAN ONE FILTER CONFIGURATION WORK ACROSS ALL RECORDINGS?
+   Held out results, mean over main contexts (score / accuracy / line contrast dB):
+     A universal        0.732 / 0.70 / 13.03
+     B per fs+end       0.757 / 0.70 / 13.43
+     C per fault+size   0.728 / 0.76 / 13.08
+   OBSERVATION: yes. A single configuration was not clearly beaten on held out recordings.
+
+5. DOES THE OPTIMAL FILTER CHANGE WITH SAMPLING FREQUENCY?
+   12k_DE vs 48k_DE (different recordings, so this mixes rate and recording differences):
+     12k_DE         winner FIR Equiripple, Low tier, 2650-4150 Hz, order 28, accuracy 0.55, line contrast 13.00 dB
+     48k_DE         winner FIR Equiripple, Low tier, 2650-4150 Hz, order 110, accuracy 0.69, line contrast 14.30 dB
+     12k_DE winner used on 48k_DE: regret 0.000 (measured in stage 4)
+     48k_DE winner used on 12k_DE: regret 0.000 (measured in stage 4)
+     OBSERVATION: the same configuration won in both.
+     The universal configuration (FIR Kaiser, Low tier, 1650-3650 Hz) loses 0.044 in 12k_DE and 0.026 in 48k_DE compared with their own winners (in sample).
+   48k_DE vs 48k_DE_at12k (the SAME recordings, so only the rate differs):
+     48k_DE         winner FIR Equiripple, Low tier, 2650-4150 Hz, order 110, accuracy 0.69, line contrast 14.30 dB
+     48k_DE_at12k   winner FIR Equiripple, Low tier, 2650-4150 Hz, order 28, accuracy 0.69, line contrast 14.32 dB
+     48k_DE winner used on 48k_DE_at12k: regret 0.000 (measured in stage 4)
+     48k_DE_at12k winner used on 48k_DE: regret 0.000 (measured in stage 4)
+     OBSERVATION: the same configuration won in both.
+     The universal configuration (FIR Kaiser, Low tier, 1650-3650 Hz) loses 0.026 in 48k_DE and 0.073 in 48k_DE_at12k compared with their own winners (in sample).
+   OBSERVATION: the 48 kHz winner 2650-4150 Hz lies below 6 kHz, so the extra bandwidth of 48 kHz recordings was not needed for these faults.
+
+6. DOES IT CHANGE BETWEEN DRIVE END AND FAN END?
+   12k_DE vs 12k_FE (different bearings (6205 vs 6203) and different sensor positions):
+     12k_DE         winner FIR Equiripple, Low tier, 2650-4150 Hz, order 28, accuracy 0.55, line contrast 13.00 dB
+     12k_FE         winner FIR Kaiser, Low tier, 1650-3650 Hz, order 32, accuracy 0.86, line contrast 13.36 dB
+     12k_DE winner used on 12k_FE: regret 0.295 (measured in stage 4)
+     12k_FE winner used on 12k_DE: regret 0.044 (measured in stage 4)
+     OBSERVATION: the individual winners DO differ: swapping them costs up to 0.295, more than the 0.03 margin.
+     The universal configuration (FIR Kaiser, Low tier, 1650-3650 Hz) loses 0.044 in 12k_DE and 0.000 in 12k_FE compared with their own winners (in sample).
+
+7. DOES IT CHANGE WITH B, IR AND OR FAULTS?
+   12k_DE         3 levels, own best bands: 1400-4400, 1650-3650; largest regret 0.027; MATERIAL for B
+   12k_FE         3 levels, own best bands: 1650-3650; largest regret 0.004; no material difference
+   48k_DE         3 levels, own best bands: 2500-4000, 2650-10650, 3650-15650; largest regret 0.052; MATERIAL for IR, B
+   48k_DE_at12k   3 levels, own best bands: 1400-4400, 1650-3650, 3650-4650; largest regret 0.034; MATERIAL for B
+   OBSERVATION rule: a level "needs its own filter" only if its own best configuration beats the context winner by more than 0.03 in score or 0.05 in accuracy on that level.
+   Held out check (strategy C, separate filter per fault and size): use strategy A universal: B is not better than A by more than 0.03 (difference 0.025). Strategy C gives no clear gain (difference -0.004), so its extra filters are not justified.
+
+8. DOES IT CHANGE WITH FAULT DIAMETER AND MOTOR LOAD?
+   Fault diameter:
+   12k_DE         4 levels, own best bands: 1400-4400, 3650-4650; largest regret 0.105; MATERIAL for 0.014, 0.028
+   12k_FE         3 levels, own best bands: 1650-3650; largest regret 0.000; no material difference
+   48k_DE         3 levels, own best bands: 2500-4000, 3650-15650, 6650-18650; largest regret 0.036; MATERIAL for 0.007, 0.014, 0.021
+   48k_DE_at12k   3 levels, own best bands: 1400-4400, 2650-4150; largest regret 0.034; MATERIAL for 0.014
+   OBSERVATION rule: a level "needs its own filter" only if its own best configuration beats the context winner by more than 0.03 in score or 0.05 in accuracy on that level.
+   Motor load:
+   12k_DE         4 levels, own best bands: 1400-4400, 2500-4000, 2650-4150; largest regret 0.032; MATERIAL for 2 hp
+   12k_FE         4 levels, own best bands: 1650-3650; largest regret 0.007; no material difference
+   48k_DE         4 levels, own best bands: 2500-4000, 2650-4150; largest regret 0.016; MATERIAL for 1 hp, 2 hp
+   48k_DE_at12k   4 levels, own best bands: 1400-4400, 2650-4150; largest regret 0.029; MATERIAL for 2 hp
+   OBSERVATION rule: a level "needs its own filter" only if its own best configuration beats the context winner by more than 0.03 in score or 0.05 in accuracy on that level.
+
+9. ONE UNIVERSAL FILTER OR SEVERAL OPTIMIZED CONFIGURATIONS?
+   DECISION: use strategy A universal: B is not better than A by more than 0.03 (difference 0.025). Strategy C gives no clear gain (difference -0.004), so its extra filters are not justified.
+   Recommended configuration (one setting, redesigned for each sampling rate):
+     12 kHz Drive End                             FIR Kaiser, Low tier, 1650-3650 Hz, order 32
+     12 kHz Fan End                               FIR Kaiser, Low tier, 1650-3650 Hz, order 32
+     48 kHz Drive End                             FIR Kaiser, Low tier, 1650-3650 Hz, order 130
+   Robustness of each context winner to the score weights:
+     12k_DE   diagnostic      weights: same winner
+     12k_DE   implementation  weights: FIR Kaiser, Low tier, 1400-4400 Hz, order 32 (its balanced score 0.718 vs winner 0.732)
+     12k_FE   diagnostic      weights: FIR Hamming, Low tier, 1650-3650 Hz, order 52 (its balanced score 0.764 vs winner 0.769)
+     12k_FE   implementation  weights: FIR Equiripple, Low tier, 1650-3650 Hz, order 26 (its balanced score 0.760 vs winner 0.769)
+     48k_DE   diagnostic      weights: FIR Blackman, Medium tier, 2650-4150 Hz, order 652 (its balanced score 0.767 vs winner 0.781)
+     48k_DE   implementation  weights: FIR Equiripple, Low tier, 2650-10650 Hz, order 98 (its balanced score 0.780 vs winner 0.781)
+
+HOW TO CARRY THIS INTO THE MAIN PROJECT (not done by this script)
+   cfg.passBand    = [f1 f2] of the recommended band
+   localFilterSpec = transition, Rp and Rs of the recommended tier
+   The main code already designs every family to the lowest order that meets that spec.
+
+LIMITATIONS
+   - At most 1 recording per fault, size and load; results describe these recordings.
+   - Factor regrets (questions 7 and 8) are in sample; the strategy test is held out.
+   - The score weights are a choice; the winner is also checked under two other weightings.
+   - No SNR or noise removal is claimed: there is no clean reference for a faulty bearing.
+   - Healthy recordings are 48 kHz and were resampled for the 12 kHz contexts (see selected_records.csv).
+   - GENERAL: CWRU ball faults are known to give weak envelope lines, so ball accuracy can stay low with any filter.
+  [OK] 2.4 s
+
+=== EXECUTION SUMMARY ===
+  1  Catalogue and loading       OK     35.4 s
+  2  Spectral inspection         OK      9.0 s
+  3  Cutoff sweep                OK    391.2 s
+  4  Real filter evaluation      OK    846.6 s
+  5  Order sweep                 OK     98.7 s
+  6  Strategy comparison         OK      2.6 s
+  7  Factor investigation        OK     15.0 s
+  8  Summary and report          OK      2.4 s
+  TOTAL                               1401.3 s
+  40 figures in C:\Users\muham\Desktop\DSP LAB Project\Filter_Optimization_Results\Figures
+  20 tables  in C:\Users\muham\Desktop\DSP LAB Project\Filter_Optimization_Results\Tables

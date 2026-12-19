@@ -1,0 +1,5 @@
+Context,Records,WinnerFamily,WinnerTier,f1_Hz,f2_Hz,Order,Multiplies,Attenuation_dB,GroupDelaySpread_ms,Accuracy,FalseAlarm,LineContrast_dB,Separation,MeanKurtosis,Score,Unfiltered_Accuracy,Unfiltered_LineContrast_dB,BestScore_MainCodeRuleBand,SameWinner_DiagnosticWeights,SameWinner_ImplementationWeights
+"12 kHz Drive End",48,"FIR Equiripple","Low",2650,4150,28,29,32.5825,0,0.545455,0,12.997,3.09571,7.12831,0.731568,0.568182,9.53884,0.716587,1,0
+"12 kHz Fan End",40,"FIR Kaiser","Low",1650,3650,32,33,32.037,0,0.861111,0,13.363,3.15443,9.80636,0.768824,0.833333,5.83988,0.699781,0,0
+"48 kHz Drive End",39,"FIR Equiripple","Low",2650,4150,110,111,31.0503,0,0.685714,0,14.301,3.07718,8.28775,0.780736,0.714286,10.8001,0.776706,0,0
+"48 kHz Drive End resampled to 12 kHz",39,"FIR Equiripple","Low",2650,4150,28,29,32.5825,0,0.685714,0,14.3192,3.04793,8.28106,0.768366,0.714286,10.7257,0.747489,0,1

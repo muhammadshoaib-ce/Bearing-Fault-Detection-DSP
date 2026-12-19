@@ -1,0 +1,220 @@
+=== BEARING FAULT DETECTION USING VIBRATION SIGNAL PROCESSING ===
+Run 14-Dec-2026 12:24:12
+
+[1] DATASET LOADING AND SAMPLING FREQUENCY
+  Condition              File                     Variable         Native fs   Samples     RPM  RPM source
+  Normal (Healthy)       99_Normal_2.mat          X099_FE_time         48000    485063    1750  nominal, 2 hp
+  Ball Fault (B)         284_2.mat                X284_FE_time         12000    121719    1755  measured
+  Inner Race Fault (IR)  280_2.mat                X280_FE_time         12000    121351    1755  measured
+  Outer Race Fault (OR)  296_2.mat                X296_FE_time         12000    121168    1756  measured
+    note (Normal): File holds 2 FE signals, selected X099_FE_time by file number.
+    note (Normal): No RPM variable in this file.
+  Bearing  : SKF 6203-2RS JEM (fan end)
+  Predicted fault rates, from each record's own shaft speed
+  Condition                   RPM  Shaft Hz      BPFO      BPFI     2xBSF       FTF
+  Normal (Healthy)           1750    29.167     89.05    144.28    115.93     11.13
+  Ball Fault (B)             1755    29.250     89.30    144.70    116.26     11.16
+  Inner Race Fault (IR)      1755    29.250     89.30    144.70    116.26     11.16
+  Outer Race Fault (OR)      1756    29.267     89.35    144.78    116.33     11.17
+  Analysis : 12000 Hz common rate, 1.00 to 2.00 s, 12000 samples per record
+    Normal (Healthy)       resample(x,1,4): 48000 Hz to 12000 Hz
+  Segment consistency : [PASS]
+  [OK] 153.41 s
+
+[2] TIME DOMAIN ANALYSIS
+  Condition                     Mean     Std dev        Peak  vs healthy
+  Normal (Healthy)           0.03269     0.05729     0.23514       1.00x
+  Ball Fault (B)             0.00637     0.10244     0.57416       1.79x
+  Inner Race Fault (IR)      0.00681     0.23880     1.53575       4.17x
+  Outer Race Fault (OR)      0.00593     0.34572     3.12245       6.03x
+  [OK] 14.77 s
+
+[3] FREQUENCY DOMAIN ANALYSIS (FFT)
+  FFT check : max amplitude error 0.0000 %, DC 2.1e-15, Parseval error 0.0000 %  [PASS]
+  Resolution 1.000 Hz, nFFT 12000. Parseval error per condition: -0.0000%, -0.0000%, -0.0000%, -0.0000%
+  Gain over healthy by band (dB)
+    Band Hz               Ball   InnerRace   OuterRace       WORST
+    0-500                 2.66       -1.65        1.34       -1.65
+    500-1000              4.23        4.40        9.76        4.23
+    1000-1500             8.06       15.85       11.55        8.06
+    1500-2000             4.40       13.02       10.75        4.40
+    2000-2500             5.24       12.47       15.82        5.24
+    2500-3000            10.70       14.85       15.70       10.70
+    3000-3500            13.28       25.35       29.38       13.28
+    3500-4000            11.26       19.29       25.07       11.26
+    4000-4500            -0.96       -0.66       -0.58       -0.96
+    4500-5000            -2.54       10.37        6.72       -2.54
+    5000-5500            -2.76       13.09        4.21       -2.76
+    5500-6000             4.20       14.39        9.84        4.20
+  Strongest single band 3000-3500 Hz, 13.28 dB worst case.
+  Passband fixed by cfg.passBand   : 1650-3650 Hz
+  Widened to at least 1158 Hz so that impacts 6.9 ms apart stay separate.
+  [OK] 8.94 s
+
+[4] FIR FILTER DESIGN
+  Spec : bandpass 1650-3650 Hz, stopbands below 1050 and above 4250 Hz,
+         ripple <= 1.0 dB, attenuation >= 30.0 dB, fs 12000 Hz.
+         All five filters meet this same spec, which is what makes
+         the Task 8 comparison fair.
+  window (Kaiser)                order  32 (est  32, 1 try) ripple 0.350 dB, atten 32.0 dB, delay 16.0  [PASS]
+  equiripple (Parks McClellan)   order  26 (est  24, 2 try) ripple 0.887 dB, atten 31.5 dB, delay 13.0  [PASS]
+  [OK] 3.31 s
+
+[5] IIR FILTER DESIGN
+  Butterworth        proto  8, order 16,  8 sections, ripple 0.378 dB, atten 30.0 dB, pole 0.9227  [PASS]
+  Chebyshev Type I   proto  5, order 10,  5 sections, ripple 1.000 dB, atten 39.6 dB, pole 0.9658  [PASS]
+  Elliptic           proto  3, order  6,  3 sections, ripple 1.000 dB, atten 30.0 dB, pole 0.9232  [PASS]
+  Filter            Kind  Order  Sect   Ripple    Atten GD spread   Mult  Stable
+  FIR window         FIR     32     1    0.350     32.0      0.00     33  always
+  FIR equiripple     FIR     26     1    0.887     31.5      0.00     27  always
+  Butterworth        IIR     16     8    0.378     30.0     10.85     41     yes
+  Chebyshev I        IIR     10     5    1.000     39.6     26.40     26     yes
+  Elliptic           IIR      6     3    1.000     30.0     10.63     16     yes
+  Ripple in dB, attenuation in dB, group delay spread and multiplies
+  per output sample. Freedom to ripple buys sharpness: Butterworth
+  ripples nowhere and needs the highest order, Elliptic ripples in
+  both bands and needs the least.
+  [OK] 7.04 s
+
+[6] STATISTICAL FEATURE EXTRACTION
+  Feature check on a sine and a square wave: max error 0.000000 %  [PASS]
+  Mode zerophase, guard 12000 samples before and 97168 after the window.
+  Energy kept by the FIR equiripple filter
+  Condition               RMS before   RMS after    Kept %  Change dB
+  Normal (Healthy)           0.05729     0.01621     28.29     -10.97
+  Ball Fault (B)             0.10244     0.06128     59.82      -4.46
+  Inner Race Fault (IR)      0.23879     0.19036     79.72      -1.97
+  Outer Race Fault (OR)      0.34571     0.33824     97.84      -0.19
+  Features of the original signals
+  Condition                       RMS     Variance     Kurtosis         Peak  CrestFactor
+  Normal (Healthy)            0.05729      0.00328      2.98562      0.23514      4.10426
+  Ball Fault (B)              0.10244      0.01049      3.21938      0.57416      5.60490
+  Inner Race Fault (IR)       0.23879      0.05702      6.38956      1.53575      6.43149
+  Outer Race Fault (OR)       0.34571      0.11952     16.43544      3.12245      9.03206
+  Features after FIR equiripple filtering
+  Condition                       RMS     Variance     Kurtosis         Peak  CrestFactor
+  Normal (Healthy)            0.01621      0.00026      3.07160      0.07627      4.70577
+  Ball Fault (B)              0.06128      0.00376      4.47101      0.48880      7.97656
+  Inner Race Fault (IR)       0.19036      0.03624      6.51089      1.37871      7.24271
+  Outer Race Fault (OR)       0.33824      0.11441     16.17421      3.01491      8.91365
+  Spread across the five filters, % of the mean
+    largest overall    37.05 %  (Variance, InnerRace)
+    energy features    37.05 %  (RMS, Variance, Peak)
+  The conclusions rest on the energy features, and their spread is what
+  decides whether the features describe the bearing or the filter.
+  Separation from healthy over 72 windows of 1.00 s, higher is better
+  Feature                Ball    InnerRace    OuterRace     WORST       Ranges
+  RMS                    1.77        34.39        31.09      1.77    separated
+  Variance               0.99        19.61        16.68      0.99    separated
+  Kurtosis               0.42         5.63        19.36      0.42      OVERLAP
+  Peak                   1.35         6.32        12.78      1.35    separated
+  CrestFactor            0.64         1.24         3.83      0.64      OVERLAP
+  Most reliable single feature : RMS
+  A feature marked OVERLAP cannot tell every fault from a healthy
+  bearing on its own, whatever its separation score says.
+  [OK] 9.58 s
+
+[7] COMPARATIVE ANALYSIS   (filter in use: FIR window, order 32)
+  Energy in the fault band 1650-3650 Hz
+  Condition                  Band RMS   vs healthy Share of total                Time domain
+  Normal (Healthy)            0.01516        1.00x           7.0%         baseline vibration
+  Ball Fault (B)              0.05675        3.74x          30.9%    impacts of varying size
+  Inner Race Fault (IR)       0.17847       11.77x          54.5%     sharp separate impacts
+  Outer Race Fault (OR)       0.31475       20.76x          82.3%     sharp separate impacts
+  Features after filtering, as a multiple of the healthy value
+  Condition                       RMS     Variance     Kurtosis         Peak  CrestFactor
+  Normal (Healthy)               1.00         1.00         1.00         1.00         1.00
+  Ball Fault (B)                 3.74        13.98         1.47         6.26         1.67
+  Inner Race Fault (IR)         11.48       131.84         2.16        17.59         1.53
+  Outer Race Fault (OR)         20.32       412.95         5.36        38.29         1.88
+  Method A, autocorrelation of the envelope. The rate is read from the
+  FIRST strong peak. A repeating signal also correlates at every
+  MULTIPLE of its period, so the tallest peak can be a sub multiple.
+  Condition              Rate Hz Period ms   Height Tallest Hz   xN Closest prediction        
+  Normal (Healthy)        272.73     3.667    0.052     272.73    1 weak, 2x BPFI, 5.5% off   
+  Ball Fault (B)          260.87     3.833    0.191     115.38    2 no match                  
+  Inner Race Fault (IR)     73.17    13.667    0.429      73.17    1 half BPFI, 1.1% off       
+  Outer Race Fault (OR)    173.91     5.750    0.001     173.91    1 weak, 2x BPFO, 2.7% off   
+  Method B, envelope spectrum checked at every predicted rate. Prominence
+  is the peak divided by the background beside it, so 1 means nothing there.
+  Condition            Best match          Predicted  Found Hz    Prom    Harm Verdict        
+  Normal (Healthy)     BPFI (inner race)      144.28    144.00    1.38    1.43 not identified 
+  Ball Fault (B)       2xBSF (ball)           116.26    115.00    1.65    3.11 not identified 
+  Inner Race Fault (IR) BPFI (inner race)      144.70    144.00   24.36   14.64 IDENTIFIED     
+  Outer Race Fault (OR) BPFO (outer race)       89.35     90.00   27.55   20.38 IDENTIFIED     
+  Prominence at each predicted rate, and the tallest peak for comparison
+    Condition                BPFO     BPFI    2xBSF    Tallest peak Hz
+    Normal                   1.19     1.38     1.16              58.00
+    Ball                     1.65     2.33     1.65             111.00
+    InnerRace                6.57    24.36     3.19             144.00
+    OuterRace               27.55     8.43    18.64              90.00
+  Where Method B identifies a rate and Method A agrees with it, the fault
+  type is named from physics, not from how large the vibration is.
+  Diagnostic chart on filtered RMS, thresholds 0.0365, 0.1196, 0.2418
+  True condition             Normal       Ball  InnerRace  OuterRace
+  Normal (Healthy)               18          0          0          0
+  Ball Fault (B)                  0         14          4          0
+  Inner Race Fault (IR)           0          0         18          0
+  Outer Race Fault (OR)           0          0          0         18
+  Correct 68 of 72 (94.4 %). STATE IN THE REPORT: the thresholds were
+  read off these same measurements, so this shows separability, not
+  that the chart would work on a bearing it has never seen.
+  Summary of the evidence
+  Condition    Time domain                Band energy  Kurtosis               Repetition                
+  Normal       baseline vibration         1.0x         3.1, about healthy     none found                
+  Ball         impacts of varying size    3.7x         4.5, raised            261 Hz, no match          
+  InnerRace    sharp separate impacts     11.8x        6.6, strongly raised   BPFI at 144.0 Hz          
+  OuterRace    sharp separate impacts     20.8x        16.5, strongly raised  BPFO at 90.0 Hz           
+  Energy features say how bad the bearing is, shape features say what
+  kind of damage it is, the repetition rate names the damaged part.
+  [OK] 10.33 s
+
+[8] FILTER PERFORMANCE EVALUATION
+  Measured on Outer Race Fault (OR), 121168 samples
+  Filter            Order   Mult    Folded  Spread ms     Skew  Settle ms  Phase err %
+  FIR window           32     33        17      0.192   -0.000      2.750        0.669
+  FIR equiripple       26     27        14      0.192    0.000      2.250        0.678
+  Butterworth          16     41       n/a      0.379    2.655      6.833       24.823
+  Chebyshev I          10     26       n/a      0.590    4.439     13.083       29.342
+  Elliptic              6     16       n/a      0.348    3.159      6.500       42.333
+  A linear phase FIR shares each coefficient between two samples, so
+  the Folded column is its real multiply count. Phase error is what is
+  left after the best possible time alignment: worst FIR 0.678 %, best
+  IIR 24.823 %, a factor of 37.
+  Time for 484672 samples, mean of 20 runs (ms)
+                      FIRwin   FIRequi    Butter    Cheby1     Ellip
+  Causal                2.88      2.38     11.34      5.82      4.26
+  Zero phase           30.14     27.96    124.03     71.06     43.36
+  Worst case separation score under each filter
+  Filter                    RMS     Variance     Kurtosis         Peak  CrestFactor
+  FIR window               1.78         1.00         0.42         1.35         0.64
+  FIR equiripple           1.77         0.99         0.42         1.35         0.64
+  Butterworth              1.78         1.00         0.41         1.34         0.64
+  Chebyshev I              1.79         1.01         0.39         1.31         0.60
+  Elliptic                 1.77         0.99         0.40         1.34         0.63
+  Ranking of the four conditions by each feature
+    RMS            OuterRace > InnerRace > Ball > Normal        all five agree
+    Variance       OuterRace > InnerRace > Ball > Normal        all five agree
+    Kurtosis       OuterRace > Ball > InnerRace > Normal        all five agree
+    Peak           OuterRace > InnerRace > Ball > Normal        all five agree
+    CrestFactor    OuterRace > Ball > InnerRace > Normal        all five agree
+  Best in each column: Multiplies Ellip | Spread ms FIRwin | |Skew| FIRwin | Phase err % FIRwin | GD spread FIRwin
+  No single winner. Elliptic is cheapest, the FIR filters are the only
+  ones that preserve waveform shape and cannot go unstable.
+  [OK] 10.45 s
+
+=== EXECUTION SUMMARY ===
+  1  Dataset loading           OK  153.41 s
+  2  Time domain analysis      OK   14.77 s
+  3  Frequency domain (FFT)    OK    8.94 s
+  4  FIR filter design         OK    3.31 s
+  5  IIR filter design         OK    7.04 s
+  6  Statistical features      OK    9.58 s
+  7  Comparative analysis      OK   10.33 s
+  8  Filter performance        OK   10.45 s
+  TOTAL                            218.78 s
+  Rate 12000 Hz | passband 1650-3650 Hz | spec met yes | all stable yes
+  Best feature RMS | chart 68 of 72 windows correct
+  Inner race : autocorr 73.2 Hz | envelope best BPFI at 144.0 Hz | BPFI 144.7 Hz
+  Outer race : autocorr 173.9 Hz | envelope best BPFO at 90.0 Hz | BPFO 89.4 Hz
+  24 figures, results and log in C:\Users\muham\Desktop\DSP LAB Project\Results
